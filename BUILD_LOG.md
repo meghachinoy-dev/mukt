@@ -57,3 +57,17 @@
   - `npx vitest run tests/unit/gst.test.ts` -> **8/8 passed** (intra-state CGST/SGST, inter-state IGST, unregistered zero-tax, Section 170 50-paise rounding, credit note/TDS balance, 1 April FY rollover, DB immutability trigger, and **20 concurrent `issue_invoice_tx` calls producing 20 sequential `SHK/27-28/0001..0020` numbers with zero duplicates and zero gaps**).
   - `npx tsc --noEmit` -> exit 0
 - **Remaining**: Phases 5–7.
+
+## Phase 5: The Renewal — 2026-12-28T04:40Z
+- **Built**:
+  - `src/lib/server/renewal-service.ts` (`acceptRenewalQuoteInTx` locking quote row `FOR UPDATE` so concurrent double-taps create exactly 1 contract, 1 set of visits, and 1 first invoice flagged `is_from_renewal_contract = true`, and cancel all pending renewal reminder jobs).
+  - Public expiring `/renew/[token]` (`PublicRenewClient` + `/api/public/renew/[token]`) displaying prior year visits, photos, certificates, new term GST breakdown, one prominent Accept button, and subtle Decline button.
+  - Independent SQL verification script `scripts/verify-seed-math.ts`.
+- **Fixes Made**:
+  - Cast `proposed_start_date::text` and `proposed_end_date::text` in `renewal-service.ts` and `renew/[token]/page.tsx` to avoid `pg` returning JS `Date` objects.
+  - Fixed seed `recPayDate` to `today` so both reminded overdue invoices (`SRK/26-27/0011` ₹35,400 `wa_me` and `SRK/26-27/0012` ₹23,600 `cloud_api`) were overdue prior to payment, bringing `Recovered this month` to **₹2,36,000** (`₹2,12,400` `wa.me` + `₹23,600` Cloud API).
+- **Tests Run & Result**:
+  - `npx vitest run tests/unit/renewals.test.ts` -> **2/2 passed** (concurrent double-tap Accept creates 1 contract, 1 invoice with `is_from_renewal_contract = true`, 0 pending reminder jobs).
+  - `npm run verify:seed` -> **MATCH**: At-Risk = `₹2,69,710`, Recovered = `₹2,36,000`.
+  - `npx tsc --noEmit` -> exit 0.
+- **Remaining**: Phases 6–7.

@@ -894,8 +894,8 @@ export async function runSeed(): Promise<void> {
       [DEMO_IDS.orgA, invDraft]
     );
 
-    // 2 overdue invoices paid THIS MONTH after reminders (contributes to Recovered this month!)
-    const recPayDate = today >= addDays(monthStart, 1) ? addDays(monthStart, 1) : today;
+    // 2 overdue invoices paid THIS MONTH after reminders (contributes to Recovered this month = ₹2,36,000 total!)
+    const recPayDate = today;
     const invRec1 = detId("inv:a:recovered-wame");
     await client.query(
       `INSERT INTO invoices (
@@ -904,7 +904,7 @@ export async function runSeed(): Promise<void> {
          gst_rate_bps, subtotal_paise, cgst_paise, sgst_paise, igst_paise, round_off_paise,
          total_paise, paid_paise, balance_paise, reminder_opened_at, reminder_channel
        ) VALUES ($1,$2,$3,$4,'tax_invoice','SRK/26-27/0011','26-27','paid',$5,$6,'27',false,true,'998531',1800,3000000,270000,270000,0,0,3540000,3540000,0,$7,'wa_me')`,
-      [invRec1, DEMO_IDS.orgA, customerIds["hotel_sagar"], siteIds["hotel_sagar"], addDays(today, -42), addDays(today, -12), `${addDays(recPayDate, -1)}T06:00:00Z`]
+      [invRec1, DEMO_IDS.orgA, customerIds["hotel_sagar"], siteIds["hotel_sagar"], addDays(today, -42), addDays(today, -12), `${addDays(recPayDate, -2)}T06:00:00Z`]
     );
     await client.query(
       `INSERT INTO payments (org_id, invoice_id, customer_id, amount_paise, tds_paise, mode, reference_note, payment_date, status, confirmed_at)
