@@ -1,0 +1,11 @@
+{
+  "file": "samples/messy-200-import.xlsx",
+  "totalRows": 200,
+  "uniqueCustomers": 185,
+  "duplicateRowsSkipped": 15,
+  "renewalsAtRiskCount": 22,
+  "openingBalancesAtRiskCount": 10,
+  "expectedAtRiskPaise": 40350000,
+  "expectedAtRiskRupees": 403500,
+  "generatedForDate": "2026-12-28"
+}

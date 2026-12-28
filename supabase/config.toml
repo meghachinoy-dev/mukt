@@ -1,0 +1,15 @@
+project_id = "mukt"
+
+[api]
+enabled = true
+port = 54321
+schemas = ["public", "storage"]
+
+[db]
+port = 54322
+major_version = 16
+
+[auth]
+enabled = true
+site_url = "http://localhost:3000"
+enable_signup = true

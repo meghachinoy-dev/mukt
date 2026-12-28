@@ -1,0 +1,25 @@
+{
+  "name": "Mukt — Pest Control CRM",
+  "short_name": "Mukt",
+  "description": "See renewals, overdue invoices, missed visits, and leads before money slips away.",
+  "start_url": "/today",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#F7F9FA",
+  "theme_color": "#0B5C5E",
+  "icons": [
+    {
+      "src": "/icons/icon-192.svg",
+      "sizes": "192x192",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "/icons/icon-512.svg",
+      "sizes": "512x512",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

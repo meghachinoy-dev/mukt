@@ -1,0 +1,114 @@
+@import "tailwindcss";
+
+:root {
+  --bg: #F7F9FA;
+  --surface: #FFFFFF;
+  --rule: #E2E7EC;
+  --ink: #10131A;
+  --ink-muted: #4A5568;
+  --ink-subtle: #64748B;
+  --brand: #0B5C5E;
+  --brand-hover: #084749;
+  --brand-tint: #EAF4F4;
+  --risk: #C8341A;
+  --risk-tint: #FDECE9;
+  --warn: #9A5B00;
+  --warn-tint: #FEF4E4;
+  --label-red: #B91C1C;
+  --label-yellow: #B45309;
+  --label-blue: #1D4ED8;
+  --label-green: #15803D;
+  color-scheme: light;
+}
+
+@theme inline {
+  --color-background: var(--bg);
+  --color-foreground: var(--ink);
+  --font-sans: var(--font-anek-latin), var(--font-anek-devanagari), system-ui, -apple-system, sans-serif;
+}
+
+html,
+body {
+  background-color: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-anek-latin), var(--font-anek-devanagari), "Anek Latin", "Anek Devanagari", system-ui, sans-serif;
+  font-size: 16px;
+  line-height: 1.45;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+  font-feature-settings: "tnum" 1;
+}
+
+/* Minimum touch target helpers */
+.touch-target {
+  min-height: 48px;
+  min-width: 48px;
+}
+
+.touch-target-tech {
+  min-height: 56px;
+  min-width: 56px;
+}
+
+/* Quiet cause-and-effect motion respecting prefers-reduced-motion */
+.row-exit {
+  transition: opacity 180ms ease-out, transform 180ms ease-out, max-height 200ms ease-out, padding 200ms ease-out;
+  opacity: 0;
+  transform: translateX(18px);
+  max-height: 0 !important;
+  padding-top: 0 !important;
+  padding-bottom: 0 !important;
+  overflow: hidden;
+  border-bottom-width: 0 !important;
+}
+
+.row-interactive {
+  transition: background-color 150ms ease-out;
+}
+.row-interactive:hover {
+  background-color: #F2F5F7;
+}
+
+.btn-primary {
+  background-color: var(--brand);
+  color: #FFFFFF;
+  transition: background-color 150ms ease-out, transform 120ms ease-out;
+}
+.btn-primary:hover:not(:disabled) {
+  background-color: var(--brand-hover);
+}
+.btn-primary:active:not(:disabled) {
+  transform: scale(0.98);
+}
+
+.btn-secondary {
+  background-color: var(--surface);
+  color: var(--ink);
+  border: 1px solid var(--rule);
+  transition: background-color 150ms ease-out, border-color 150ms ease-out;
+}
+.btn-secondary:hover:not(:disabled) {
+  background-color: #F2F5F7;
+  border-color: #CBD5E1;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* Focus visibility for keyboard accessibility */
+:focus-visible {
+  outline: 2px solid var(--brand);
+  outline-offset: 2px;
+}

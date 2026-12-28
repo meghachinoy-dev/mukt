@@ -1,0 +1,22 @@
+# BUILD_LOG.md — Mukt Build Journal
+
+## Phase 1: Foundation — 2026-12-28T04:24Z
+- **Built**:
+  - Scaffolded Next.js 16.5.3 (App Router, strict TypeScript, Tailwind CSS v4) with brand constant `APP_CONFIG.name = "Mukt"` in `src/lib/config/app.ts`.
+  - Downloaded variable WOFF2 `Anek Latin` and `Anek Devanagari` fonts into `public/fonts/` (384 KB) and installed `fonts-lohit-deva` + verified `poppler-utils` for offline Hindi Chromium PDFs.
+  - Started local Docker PostgreSQL 16.16 (`mukt-pg` on port `54322`).
+  - Wrote versioned migrations `0001_core_schema.sql` (29 core tables + 3 pest extension tables + auth tables), `0002_rls_policies.sql` (`mukt_app` non-superuser `FORCE ROW LEVEL SECURITY` with zero-price technician table separation), and `0003_functions_triggers_indexes.sql` (immutability triggers, `issue_invoice_tx`, `pg_trgm` indexes, guarded `pg_cron`).
+  - Implemented email magic link sign-in/signup (Google button hidden without credentials), technician single-use device invite QR, 6-digit scrypt PIN binding with 5-attempt lockout & instant revocation, and one-tap Demo logins.
+  - Built repeatable date-relative seed for **Suraksha Pest Solutions** (120 customers, 80 contracts, 6 renewals at risk, 9 overdue invoices, 2 missed visits, 3 unassigned tomorrow, 10 leads, 8 products) + **Shakti Pest Control** (Company B), plus `/samples/clean-import.*`, `/samples/messy-200-import.*`, and `/samples/messy-200-expected.json` (185 unique customers, 15 duplicates, expected At-Risk = ₹4,03,500).
+  - Built design system tokens (`globals.css`), 4-tab `AppShell` (`Today`, `Customers`, `Schedule`, `Money`, Settings behind avatar), `CommandPalette`, PWA manifest + `sw.js`, and landing page.
+- **Decisions & Pivots**:
+  - Docker Hub pulled `postgres:16-alpine` in 10s, so real PostgreSQL 16 is primary (no PGlite fallback needed in VM).
+  - Disabled `cacheComponents` in `next.config.ts` for real-time dynamic CRM routes; kept `X-Robots-Tag: noindex` headers on public token routes.
+  - Installed `vite` and `@types/node@^22` with `--legacy-peer-deps` to satisfy `vitest@5.1.2` + `eslint-config-next`.
+  - Moved `org_billing_settings` out of `orgs` so technician-readable tables carry zero price/balance columns.
+- **Tests Run & Result**:
+  - `npm run db:migrate && npm run db:migrate` -> exit 0 (idempotent)
+  - `npm run db:seed && npm run db:seed` -> exit 0 (idempotent)
+  - `npm run test` -> **2 files, 12 tests passed** (`rls.test.ts` 8/8, `auth.test.ts` 4/4)
+  - `npx tsc --noEmit` -> exit 0
+- **Remaining**: Phases 2–7.
