@@ -33,3 +33,16 @@
   - `npm run test` -> **5 files, 20 tests passed** (`rls.test.ts` 8/8, `auth.test.ts` 4/4, `dates.test.ts` 5/5, `today.test.ts` 2/2, `import.test.ts` 1/1 matching `samples/messy-200-expected.json` ₹4,03,500 exactly)
   - `npx tsc --noEmit` -> exit 0
 - **Remaining**: Phases 3–7.
+
+## Phase 3: The Field (`operator-demo`) — 2026-12-28T04:35Z
+- **Built**:
+  - Dexie IndexedDB offline layer (`src/lib/offline/db.ts`, `compress.ts` ~200 KB JPEG, `sync-engine.ts` idempotent device UUIDs).
+  - Runtime zero-price guard `assertNoPriceFields` (`src/lib/security/assert-no-prices.ts`) enforced on all `/api/technician/*` responses.
+  - Headless Chromium PDF renderer (`src/lib/pdf/render-pdf.ts`, `certificate-html.ts`) embedding bundled `Anek Latin` & `Anek Devanagari` WOFF2 fonts + inline SVG QR pointing to freshly minted non-expiring hashed `/verify/[token]` links.
+  - APIs: `/api/schedule` (day/week, tech filter, assign, reschedule, create, clash resolution), `/api/technician/jobs`, `/api/technician/sync` (idempotent duplicate replay, reassignment clash preservation, auto-certificate creation), `/api/products`, `/api/certificates/[id]/pdf?lang=en|hi|bilingual`, `/api/certificates/[id]/share`, `/api/certificates/[id]/revoke`.
+  - UI: `/schedule`, `/tech` (gloves-on `>= 56px` targets, EN/HI toggle, *My Next Job*, Navigate/Call/Start, before/after photos, treatment & area chips, van product steppers with expired/low-stock warnings, optional voice note, signature pad, `Saved on phone` / `Synced` status), `/settings/products`, public non-expiring `/verify/[token]` (strictly no phone or price), public expiring `/c/[token]`.
+- **Tests Run & Result**:
+  - `npx vitest run tests/unit/offline-sync.test.ts` -> **3/3 passed** (including Headless Chromium bilingual Hindi PDF rendered & verified visually via `pdftoppm` + `view_file`: all conjuncts `महालक्ष्मी अपार्टमेंट्स`, `सेवा प्रमाणपत्र`, `मध्यम विषैला` joined cleanly).
+  - `npx tsc --noEmit` -> exit 0.
+- **Git Tag**: `operator-demo` created on Phase 3 commit. (Full Playwright airplane-mode browser E2E runs against live production server after Phases 4–7 assemble the full build.)
+- **Remaining**: Phases 4–7.
