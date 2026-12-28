@@ -681,7 +681,10 @@ export function TechJobCardClient({ initialLocale }: { initialLocale: SupportedL
                       {locale === "hi" && nextJob.treatmentTypeHi
                         ? nextJob.treatmentTypeHi
                         : nextJob.treatmentType}{" "}
-                      · {nextJob.sequenceNumber} {t.tech.stepOf} {nextJob.sequenceTotal}
+                      ·{" "}
+                      {locale === "hi"
+                        ? `${nextJob.sequenceTotal} ${t.tech.stepOf} ${nextJob.sequenceNumber}`
+                        : `${nextJob.sequenceNumber} ${t.tech.stepOf} ${nextJob.sequenceTotal}`}
                     </div>
                     {nextJob.isWarrantyComplaint && (
                       <div className="mt-2 inline-block text-[13px] font-medium text-[var(--warn)]">
@@ -743,7 +746,8 @@ export function TechJobCardClient({ initialLocale }: { initialLocale: SupportedL
                         {locale === "hi" && j.customerNameHi ? j.customerNameHi : j.customerName}
                       </div>
                       <div className="text-[14px] text-[var(--ink-muted)]">
-                        {j.siteArea || j.siteAddress} · {j.scheduledSlot}
+                        {j.siteArea || j.siteAddress}
+                        {j.scheduledSlot ? ` · ${t.tech.slots[j.scheduledSlot] || j.scheduledSlot}` : ""}
                       </div>
                     </button>
                   ))}
@@ -761,8 +765,12 @@ export function TechJobCardClient({ initialLocale }: { initialLocale: SupportedL
                       <div className="flex items-center gap-2.5 min-w-0">
                         <CheckCircle2 className="w-5 h-5 text-[var(--brand)] shrink-0" />
                         <div className="min-w-0">
-                          <div className="font-medium text-[15px] truncate">{j.customerName}</div>
-                          <div className="text-[13px] text-[var(--ink-muted)]">{j.treatmentType}</div>
+                          <div className="font-medium text-[15px] truncate">
+                            {locale === "hi" && j.customerNameHi ? j.customerNameHi : j.customerName}
+                          </div>
+                          <div className="text-[13px] text-[var(--ink-muted)]">
+                            {locale === "hi" && j.treatmentTypeHi ? j.treatmentTypeHi : j.treatmentType}
+                          </div>
                         </div>
                       </div>
                       {j.certificateId && (

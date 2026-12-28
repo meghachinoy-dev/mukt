@@ -85,3 +85,29 @@
   - `npx vitest run tests/unit/leads.test.ts tests/unit/whatsapp.test.ts` -> **6/6 passed**
   - `npx tsc --noEmit` -> exit 0
 - **Remaining**: Phase 7 (Launch, audits, security suite, production build, E2E & visual QA, perf benchmark, final report).
+
+## Phase 7: Launch — 2026-12-28T04:59Z
+- **Built**:
+  - Commercial site Audit Pack PDF (`/api/sites/[id]/audit-pack`) compiling every completed visit report and product usage log for a chosen date range via Headless Chromium.
+  - First-run onboarding checklist (`/onboarding`, `OnboardingClient`, `/api/onboarding`).
+  - Customer personal data JSON export (`/api/customers/[id]/export`) and anonymising delete (`/api/customers/[id]/delete`, keeping statutory GST invoices locked while writing audit trail).
+  - Security test suite (`tests/unit/security.test.ts`), Playwright E2E suite (`playwright.config.ts`, `tests/e2e/full-flows.spec.ts`), and throttled Android + 10k-customer benchmark (`tests/e2e/performance.spec.ts`).
+  - Updated `README.md` with clean-machine setup, test commands, and Mumbai deployment steps.
+- **QA & Bugfixes Found During Visual & E2E Review**:
+  - `src/app/api/auth/verify-magic/route.ts`: computed redirect origin from `APP_BASE_URL` / forwarded headers instead of `0.0.0.0`.
+  - `src/app/api/payments/[id]/confirm/route.ts`, `src/app/api/invoices/[id]/payments/route.ts`, `src/app/api/invoices/[id]/credit-notes/route.ts`: added explicit `::bigint` casts to prevent `inconsistent types deduced for parameter`.
+  - `public/sw.js` (`mukt-shell-v2`): precache only public shell assets (`/`, manifest, icons) to eliminate spurious unauthenticated 401s on install.
+  - `src/components/CustomerDetailClient.tsx`: fixed double-fetch `"Loading customer…"` flash by using functional `setCSiteId` update and removing `cSiteId` from `load` deps.
+  - `src/app/renew/[token]/page.tsx`: added `Round off` row when `round_off_paise !== 0` so `Subtotal + GST + Round off = Total` (`₹40,677.97 + ₹7,322.04 - ₹0.01 = ₹48,000`).
+  - `src/components/TodayClient.tsx`: wrapped queue row titles (`leading-snug break-words`) so long titles like `"3 visits tomorrow have no technician"` do not clip mid-word at 360px.
+  - `src/lib/i18n/en.ts`, `src/lib/i18n/hi.ts`, `src/components/TechJobCardClient.tsx`: corrected Hindi visit sequence order (`"4 में से 2"` instead of `"2 में से 4"`), translated slot names (`morning`→`सुबह`, `afternoon`→`दोपहर`, `evening`→`शाम`, `anytime`→`कभी भी`), guarded nullable `scheduledSlot`, and showed Hindi customer/treatment names on completed rows.
+- **Tests Run & Result**:
+  - `npx tsc --noEmit` -> exit 0
+  - `npm run test` -> **11 files, 42/42 tests passed** (8.23s; includes RLS, auth, dates, Today ranking, messy 200-row import, offline sync + bilingual Hindi PDF via Headless Chromium, GST + 20 concurrent invoice issuances, renewal double-tap idempotency, leads, WhatsApp guardrails, security suite)
+  - `npm run build` -> exit 0 (Next.js 16.5.3 Turbopack, 67 routes, compiled in 985ms + 3.7s TS)
+  - `npm run db:seed && npm run test:e2e` -> **4/4 passed** (16.0s; zero console/page errors, zero horizontal overflow at 360, 375, 768, and 1440 px)
+  - Measured performance (`tests/e2e/performance.spec.ts`): throttled Android `/today` usable **`421 ms`** (< 2.5 s), in-page tap response **`21 ms`** (< 100 ms), 10,000-customer search query latency **`8 ms`** (< 200 ms)
+  - `npm run db:seed && npm run verify:seed` -> **MATCH**: At-Risk = `₹2,69,710` (6 renewals, 9 overdue invoices, 2 missed visits, 3 unassigned tomorrow, 1 fresh lead, 1 older lead); Recovered = `₹2,36,000` (`₹2,12,400` `wa.me` opened + `₹23,600` Cloud API sent; renewal contract's own ₹44,250 invoice excluded)
+  - Visual QA: inspected refreshed `today-360.png`, `tech-hi-360.png`, `renew-375.png` (plus prior pass on `today-768.png`, `today-1440.png`, `tech-en-360.png`, `customers-360.png`, `schedule-360.png`, `money-375.png`, `settings-360.png`, `pay-375.png`, `verify-360.png`) and Hindi PDF render (`.data/hindi-cert-page-1.png`).
+  - Live endpoint checks on production server (`http://localhost:3000`): `/`, `/pay/suraksha-demo-pay-001`, `/renew/suraksha-demo-renew-001`, and `/verify/suraksha-demo-verify-001` all returned HTTP 200, with `X-Robots-Tag: noindex, nofollow, noarchive` and `Cache-Control: no-store` on `/verify/*`.
+- **Deployment Status**: No cloud deploy tokens (Vercel, Netlify, Cloudflare, Supabase) were available in this VM. Production build is running live as a background daemon at `http://localhost:3000` (bookmarked in preview), with `vercel.json` (`bom1`), `netlify.toml`, `supabase/config.toml`, and `.env.example` ready for cloud deployment.

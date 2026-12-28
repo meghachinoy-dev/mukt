@@ -5,9 +5,12 @@ import { attachSessionCookie, createSession } from "@/lib/auth/session";
 import { DEFAULT_WHATSAPP_RATE_CARD } from "@/lib/config/whatsapp-rates";
 
 export async function GET(req: NextRequest) {
+  const origin =
+    process.env.APP_BASE_URL ||
+    `${req.headers.get("x-forwarded-proto") || req.nextUrl.protocol.replace(":", "")}://${req.headers.get("x-forwarded-host") || req.headers.get("host") || req.nextUrl.host}`;
   const token = req.nextUrl.searchParams.get("token");
   if (!token) {
-    return NextResponse.redirect(new URL("/?error=invalid_link", req.url));
+    return NextResponse.redirect(new URL("/?error=invalid_link", origin));
   }
   const tokenHash = hashToken(token);
 
@@ -123,7 +126,7 @@ export async function GET(req: NextRequest) {
     });
 
     if (!result) {
-      return NextResponse.redirect(new URL("/?error=expired_link", req.url));
+      return NextResponse.redirect(new URL("/?error=expired_link", origin));
     }
 
     const { token: sessionToken, expiresAt } = await createSession({
@@ -131,11 +134,11 @@ export async function GET(req: NextRequest) {
       memberId: result.memberId,
       role: result.role,
     });
-    const res = NextResponse.redirect(new URL(result.redirectTo, req.url));
+    const res = NextResponse.redirect(new URL(result.redirectTo, origin));
     attachSessionCookie(res, sessionToken, expiresAt);
     return res;
   } catch (err) {
     console.error("[verify-magic]", err instanceof Error ? err.message : "err");
-    return NextResponse.redirect(new URL("/?error=auth_failed", req.url));
+    return NextResponse.redirect(new URL("/?error=auth_failed", origin));
   }
 }

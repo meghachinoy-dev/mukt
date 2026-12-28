@@ -132,13 +132,15 @@ export function CustomerDetailClient({ id }: { id: string }) {
       const json = await res.json();
       if (!res.ok) throw new Error(json.error || "Customer not found.");
       setData(json);
-      if (json.sites?.[0] && !cSiteId) setCSiteId(json.sites[0].id);
+      if (json.sites?.[0]) {
+        setCSiteId((cur) => cur || json.sites[0].id);
+      }
     } catch (e) {
       setError(e instanceof Error ? e.message : "Load failed.");
     } finally {
       setLoading(false);
     }
-  }, [id, cSiteId]);
+  }, [id]);
 
   useEffect(() => {
     load();

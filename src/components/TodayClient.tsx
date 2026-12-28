@@ -445,12 +445,12 @@ export function TodayClient({ initialData }: { initialData: TodayPayload }) {
                       {row.customerId ? (
                         <Link
                           href={`/customers/${row.customerId}`}
-                          className="text-[16px] font-semibold text-[var(--ink)] hover:text-[var(--brand)] truncate max-w-full"
+                          className="text-[16px] font-semibold text-[var(--ink)] hover:text-[var(--brand)] leading-snug break-words max-w-full"
                         >
                           {row.title}
                         </Link>
                       ) : (
-                        <span className="text-[16px] font-semibold text-[var(--ink)] truncate max-w-full">
+                        <span className="text-[16px] font-semibold text-[var(--ink)] leading-snug break-words max-w-full">
                           {row.title}
                         </span>
                       )}

@@ -70,8 +70,8 @@ export async function POST(
 
       await client.query(
         `UPDATE invoices
-         SET paid_paise = $2, tds_paise = $3, balance_paise = $4, status = $5,
-             waiting_on_customer = CASE WHEN $4 = 0 THEN false ELSE waiting_on_customer END,
+         SET paid_paise = $2::bigint, tds_paise = $3::bigint, balance_paise = $4::bigint, status = $5,
+             waiting_on_customer = CASE WHEN $4::bigint = 0 THEN false ELSE waiting_on_customer END,
              touched_after_import = true, updated_at = now()
          WHERE id = $1 AND org_id = $6`,
         [inv.id, newPaid, newTds, newBalance, newStatus, session.orgId]

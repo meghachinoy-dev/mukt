@@ -163,6 +163,15 @@ export default async function PublicRenewPage({
               <span className="tabular-nums">{formatInr(Number(quote.igst_paise))}</span>
             </div>
           )}
+          {Number(quote.round_off_paise) !== 0 && (
+            <div className="flex justify-between">
+              <span className="text-[var(--ink-muted)]">Round off</span>
+              <span className="tabular-nums">
+                {Number(quote.round_off_paise) < 0 ? "-" : "+"}
+                {formatInr(Math.abs(Number(quote.round_off_paise)))}
+              </span>
+            </div>
+          )}
           <div className="flex justify-between items-baseline pt-2 border-t border-[var(--rule)]">
             <span className="font-semibold text-[16px]">Total{gstApplied ? " (incl. GST)" : ""}</span>
             <span className="text-[26px] font-semibold tabular-nums text-[var(--ink)]">

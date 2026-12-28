@@ -1,13 +1,9 @@
-const CACHE_NAME = "mukt-shell-v1";
+const CACHE_NAME = "mukt-shell-v2";
 const SHELL_URLS = [
   "/",
-  "/tech",
-  "/today",
-  "/schedule",
-  "/customers",
-  "/money",
   "/manifest.webmanifest",
   "/icons/icon-192.svg",
+  "/icons/icon-512.svg",
 ];
 
 self.addEventListener("install", (event) => {

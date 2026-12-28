@@ -78,8 +78,8 @@ export async function POST(
       });
 
       await client.query(
-        `UPDATE invoices SET credit_notes_paise = $2, balance_paise = $3,
-         status = CASE WHEN $3 = 0 THEN 'paid' ELSE status END, updated_at = now()
+        `UPDATE invoices SET credit_notes_paise = $2::bigint, balance_paise = $3::bigint,
+         status = CASE WHEN $3::bigint = 0 THEN 'paid' ELSE status END, updated_at = now()
          WHERE id = $1 AND org_id = $4`,
         [inv.id, newCn, newBalance, session.orgId]
       );

@@ -75,6 +75,12 @@ export const hi: Dictionary = {
     locationRecorded: "लोकेशन दर्ज हुई",
     locationRefused: "लोकेशन छोड़ी गई",
     syncPendingCount: "सिंक बाक़ी",
+    slots: {
+      morning: "सुबह",
+      afternoon: "दोपहर",
+      evening: "शाम",
+      anytime: "कभी भी",
+    },
     areas: {
       Kitchen: "रसोई",
       "Main Kitchen": "मुख्य रसोई",

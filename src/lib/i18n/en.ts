@@ -73,6 +73,12 @@ export const en = {
     locationRecorded: "Location recorded",
     locationRefused: "Location skipped",
     syncPendingCount: "waiting to sync",
+    slots: {
+      morning: "morning",
+      afternoon: "afternoon",
+      evening: "evening",
+      anytime: "anytime",
+    } as Record<string, string>,
     areas: {
       Kitchen: "Kitchen",
       "Main Kitchen": "Main Kitchen",

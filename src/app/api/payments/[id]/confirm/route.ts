@@ -56,9 +56,9 @@ export async function POST(
         [pay.id, session.memberId]
       );
       await client.query(
-        `UPDATE invoices SET paid_paise = $2, balance_paise = $3,
-         status = CASE WHEN $3 = 0 THEN 'paid' ELSE 'partially_paid' END,
-         waiting_on_customer = CASE WHEN $3 = 0 THEN false ELSE waiting_on_customer END,
+        `UPDATE invoices SET paid_paise = $2::bigint, balance_paise = $3::bigint,
+         status = CASE WHEN $3::bigint = 0 THEN 'paid' ELSE 'partially_paid' END,
+         waiting_on_customer = CASE WHEN $3::bigint = 0 THEN false ELSE waiting_on_customer END,
          updated_at = now()
          WHERE id = $1`,
         [inv.id, newPaid, newBal]
