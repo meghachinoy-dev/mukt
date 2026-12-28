@@ -71,3 +71,17 @@
   - `npm run verify:seed` -> **MATCH**: At-Risk = `₹2,69,710`, Recovered = `₹2,36,000`.
   - `npx tsc --noEmit` -> exit 0.
 - **Remaining**: Phases 6–7.
+
+## Phase 6: Leads & WhatsApp — 2026-12-28T04:42Z
+- **Built**:
+  - Rate limiter (`src/lib/security/rate-limit.ts`).
+  - Leads APIs & UI: `/api/leads/[id]`, `/api/leads/[id]/convert` (converts Won lead into Customer + Site + Contract + Visits + Draft invoice with zero retyping), public `/enquire/[token]` (`PublicEnquireClient` + `/api/public/enquire/[token]`).
+  - Official IndiaMART Push API adapter `/api/webhooks/indiamart/[secret]` (long secret URL hash check, rate limit, `UNIQUE_QUERY_ID` deduplication, HTTP 200 on accepted/deduped leads).
+  - Signed generic & Justdial webhook `/api/webhooks/leads/[secret]` (HMAC-SHA256 `X-Mukt-Signature`).
+  - Official WhatsApp Cloud API webhook `/api/webhooks/whatsapp` (verification challenge, delivery statuses, inbound `STOP` opt-out cancelling pending reminder jobs).
+  - Job processor `/api/jobs/run` enforcing `event_key` deduplication, consent, STOP, 09:00–20:00 IST window, and weekly cap.
+  - Honest WhatsApp/IndiaMART Settings UI (`/settings/whatsapp` + `WhatsAppSettingsClient`) with editable Meta Oct 2026 India INR rate card.
+- **Tests Run & Result**:
+  - `npx vitest run tests/unit/leads.test.ts tests/unit/whatsapp.test.ts` -> **6/6 passed**
+  - `npx tsc --noEmit` -> exit 0
+- **Remaining**: Phase 7 (Launch, audits, security suite, production build, E2E & visual QA, perf benchmark, final report).
