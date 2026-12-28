@@ -46,3 +46,14 @@
   - `npx tsc --noEmit` -> exit 0.
 - **Git Tag**: `operator-demo` created on Phase 3 commit. (Full Playwright airplane-mode browser E2E runs against live production server after Phases 4–7 assemble the full build.)
 - **Remaining**: Phases 4–7.
+
+## Phase 4: The Money — 2026-12-28T04:38Z
+- **Built**:
+  - Migrations `0005_fix_invoice_tx_ambiguity.sql` and `0006_fix_on_conflict_ambiguity.sql` fixing PL/pgSQL `financial_year` ambiguity using `#variable_conflict use_column` and `ON CONFLICT ON CONSTRAINT invoice_counters_pkey`.
+  - APIs: `/api/invoices` (GET ageing buckets `not_due`, `1_30`, `31_60`, `61_90`, `90_plus`, `draft`, `claims`; POST draft/issued), `/api/invoices/[id]/issue`, `/api/invoices/[id]/payments` (UPI/cash/bank/cheque, partial, explicit TDS without assumed rate/section), `/api/invoices/[id]/credit-notes`, `/api/invoices/[id]/pdf` (Headless Chromium GST invoice / bill of supply PDF), `/api/invoices/export.csv` (accountant export), `/api/payments/[id]/confirm`, `/api/public/pay/[token]` (records `"I have paid"` claims).
+  - UI: `/money` (`MoneyClient` with ageing bar, pending customer claims banner, 1-tap Issue, 2-tap Record payment/TDS, Credit notes, Reminders, PDF, CSV export) and public expiring `/pay/[token]` (`upi://pay` QR, Pay button, copyable UPI ID, `"I have paid"` form).
+- **Tests Run & Result**:
+  - `npm run db:migrate` -> exit 0
+  - `npx vitest run tests/unit/gst.test.ts` -> **8/8 passed** (intra-state CGST/SGST, inter-state IGST, unregistered zero-tax, Section 170 50-paise rounding, credit note/TDS balance, 1 April FY rollover, DB immutability trigger, and **20 concurrent `issue_invoice_tx` calls producing 20 sequential `SHK/27-28/0001..0020` numbers with zero duplicates and zero gaps**).
+  - `npx tsc --noEmit` -> exit 0
+- **Remaining**: Phases 5–7.
