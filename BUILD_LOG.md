@@ -20,3 +20,16 @@
   - `npm run test` -> **2 files, 12 tests passed** (`rls.test.ts` 8/8, `auth.test.ts` 4/4)
   - `npx tsc --noEmit` -> exit 0
 - **Remaining**: Phases 2–7.
+
+## Phase 2: The Core Loop — 2026-12-28T04:31Z
+- **Built**:
+  - Added migration `0004_drop_plaintext_cert_token.sql` removing plaintext `verify_link_token` from `certificates` so public tokens are stored hashed only in `public_links`.
+  - Pure domain modules written & tested first: `dates.ts` (IST business dates, Jan 31 clamping, leap years, Sunday/holiday shifting, mid-term future-only regeneration), `today.ts` (exact At-Risk formula, urgency weights `1.0/1.3/1.6/1.8`, ranked queue 1–5, `waiting on customers`, snooze preservation, `Recovered this month` with no double counting), `import-parser.ts` (column auto-guess, `DD/MM/YYYY`, spaced/`0`-prefix phones, Hindi names, duplicates, opening balances without GST invoice numbers).
+  - Created `MessageProvider` (`WaMeProvider`, `CloudApiProvider`, `FakeProvider` with compliance guardrails), `today-service.ts`, and APIs: `/api/today`, `/api/customers`, `/api/customers/[id]`, `/api/contracts`, `/api/contracts/[id]`, `/api/visits/warranty`, `/api/import`, `/api/import/sample`, `/api/import/[id]/undo`, `/api/renewals/send`, `/api/money/remind`, `/api/templates`, `/api/leads`, `/api/settings`.
+  - Switched `/api/customers` overdue sum subquery to explicit IST date parameter (`todayIST()`).
+  - Built UI for `/today` (hero tabular `₹X,XX,XXX at risk`, count-down animation, breakdown modal, ranked queue, 180ms exit animation, snooze/call/mark lost menu, Recovered breakdown, toast links), `/customers` (All/Leads/Renewals/Overdue tabs + duplicate-checked add), `/customers/[id]` (multi-site, contracts, warranty complaint counts, certs, invoices, timeline), `/settings/import` (upload/sample, mapping, inline error editing, 24h undo), and `/settings` (company GST defaults, holidays, Sunday rules, technicians, invite QR & device revoke).
+- **Tests Run & Result**:
+  - `npm run db:migrate && npm run db:seed` -> exit 0
+  - `npm run test` -> **5 files, 20 tests passed** (`rls.test.ts` 8/8, `auth.test.ts` 4/4, `dates.test.ts` 5/5, `today.test.ts` 2/2, `import.test.ts` 1/1 matching `samples/messy-200-expected.json` ₹4,03,500 exactly)
+  - `npx tsc --noEmit` -> exit 0
+- **Remaining**: Phases 3–7.

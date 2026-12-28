@@ -561,12 +561,12 @@ export async function runSeed(): Promise<void> {
         await client.query(
           `INSERT INTO certificates (
              id, org_id, visit_id, customer_id, site_id, technician_member_id, certificate_number,
-             issued_date, next_service_date, treatment_summary, treatment_summary_hi, areas_treated, verify_link_token
-           ) VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12,$13)`,
+             issued_date, next_service_date, treatment_summary, treatment_summary_hi, areas_treated
+           ) VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12)`,
           [
             detId(`cert:${opts.id}`), orgId, opts.id, opts.customerId, opts.siteId, opts.techId,
             opts.certNum ?? `CERT-${opts.id.slice(0, 6).toUpperCase()}`, opts.date,
-            addDays(opts.date, 30), opts.treatment, opts.treatmentHi ?? null, opts.areas, token,
+            addDays(opts.date, 30), opts.treatment, opts.treatmentHi ?? null, opts.areas,
           ]
         );
         await client.query(
